@@ -92,7 +92,8 @@ class H(BaseHTTPRequestHandler):
                                 break
             return self.send(200, json.dumps(hits))
         if path == "/api/file":
-            name = query[len("name="):].replace("%2F", "/")
+            from urllib.parse import unquote
+            name = unquote(query[len("name="):])
             if name not in files():
                 return self.send(404, "")
             return self.send(200, open(os.path.join(LAB, name), encoding="utf-8").read(), "text/plain")
