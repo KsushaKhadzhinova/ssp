@@ -1,6 +1,7 @@
 namespace Lab5;
 
 // Producer-Consumer: SemaphoreSlim (свободные/занятые места) + Mutex (доступ к буферу)
+// Теория: ограниченный буфер: SemaphoreSlim считает свободные места и элементы, lock защищает критическую секцию.
 public static class ProducerConsumer
 {
     // Общий буфер (ограниченная очередь)
@@ -98,6 +99,7 @@ public class DataItem
     public string Payload = "";
 }
 
+// Теория: то же с элементами-объектами DataItem.
 public static class ProducerConsumerItems
 {
     private static Queue<DataItem> _buffer = new Queue<DataItem>();

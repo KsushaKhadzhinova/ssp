@@ -4,6 +4,7 @@ using System.Diagnostics;
 namespace Lab5;
 
 // Часть 2: TPL, PLINQ, разделение данных
+// Теория: часть 2: Task, Parallel.For/ForEach, PLINQ и async/await; параллелизм окупается на тяжёлых вычислениях.
 public static class Part2
 {
     public static void Task1()
@@ -365,6 +366,7 @@ public static class Part2
 }
 
 // Вариант 2: параллельная фильтрация коллекций (PLINQ, пользовательские условия)
+// Теория: вариантная задача: параллельная фильтрация данных по условию.
 public static class Variant2
 {
     // Условие, затратное по времени: проверка числа на простоту делением
