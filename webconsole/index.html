@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ССП: веб-консоль</title>
+<style>
+:root{--bg:#f6f7f4;--fg:#1d2420;--card:#fff;--line:#d9ded6;--acc:#1f6f5c;--term:#0d120f;--termfg:#d8e4da}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--fg:#e4e9e3;--card:#19201c;--line:#2c3630;--acc:#58c2a4}}
+body{background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif;padding:16px;max-width:1100px;margin:auto}
+h1{font-size:20px}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.lab b{display:block;margin-bottom:6px}
+button{font:inherit;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;padding:4px 10px;margin:2px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+#bar{display:flex;gap:6px;align-items:center;margin:10px 0;flex-wrap:wrap}
+#title{flex:1;font-weight:600}
+pre{background:var(--term);color:var(--termfg);padding:12px;border-radius:8px;height:55vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.4 ui-monospace,Consolas,monospace;margin:0}
+#bar2{display:flex;gap:6px;margin-top:8px}
+input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);flex:1;min-width:120px}
+</style></head><body>
+<h1>ССП: веб-консоль для лаб 2–5</h1>
+<button id="all">Запустить тесты всех лаб</button>
+<div id="labs"></div>
+<div id="bar"><span id="title">Выберите режим запуска</span><button id="stop">Остановить</button><button id="clear">Очистить</button></div>
+<pre id="out"></pre>
+<div id="bar2"><input id="inp" placeholder="Ввод для программы (Enter отправляет)"><button id="send">Отправить</button><button id="key">Любая клавиша</button></div>
+<script>
+let cur = null, es = null;
+const out = document.getElementById('out'), title = document.getElementById('title'), inp = document.getElementById('inp');
+const post = (u, b) => fetch(u, {method: 'POST', body: JSON.stringify(b)}).then(r => r.json());
+fetch('/api/labs').then(r => r.json()).then(L => {
+  const root = document.getElementById('labs');
+  for (const [k, v] of Object.entries(L)) {
+    const d = document.createElement('div');
+    d.className = 'lab';
+    d.innerHTML = '<b>' + v.title + '</b>';
+    const t = document.createElement('button');
+    t.textContent = 'Тесты';
+    t.style.fontWeight = '700';
+    t.onclick = () => runTests(k, v.title + ': тесты');
+    d.appendChild(t);
+    for (const [n, a] of v.modes) {
+      const b = document.createElement('button');
+      b.textContent = n;
+      b.onclick = () => run(k, a, v.title + ': ' + n);
+      d.appendChild(b);
+    }
+    root.appendChild(d);
+  }
+});
+const runTests = (lab, t) => run(lab, '', t, '/api/test');
+document.getElementById('all').onclick = () => runTests('all', 'Все тесты лаб 2–5');
+async function run(lab, arg, t, url = '/api/run') {
+  if (es) es.close();
+  out.textContent = '';
+  title.textContent = t;
+  const r = await post(url, {lab, arg});
+  cur = r.id;
+  es = new EventSource('/api/stream/' + cur);
+  es.onmessage = e => { out.textContent += JSON.parse(e.data); out.scrollTop = out.scrollHeight; };
+  es.addEventListener('end', () => { es.close(); title.textContent = t + ' (завершено)'; });
+}
+const send = t => cur && post('/api/stdin', {id: cur, text: t});
+document.getElementById('send').onclick = () => { send(inp.value); inp.value = ''; };
+inp.onkeydown = e => { if (e.key === 'Enter') { send(inp.value); inp.value = ''; } };
+document.getElementById('key').onclick = () => send('');
+document.getElementById('stop').onclick = () => cur && post('/api/stop', {id: cur});
+document.getElementById('clear').onclick = () => { out.textContent = ''; };
+</script></body></html>
