@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа 4</title>
+<style>
+  body { font: 15px/1.5 Georgia, serif; color: #111; background: #fff; max-width: 980px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 22px; font-weight: normal; border-bottom: 1px solid #000; padding-bottom: 4px; }
+  h2 { font-size: 16px; margin: 28px 0 6px; }
+  a { color: #00e; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid #888; padding: 1px 8px; cursor: pointer; }
+  button:hover { background: #eee; }
+  ul { padding-left: 18px; margin: 4px 0; }
+  pre { font: 13px/1.4 Consolas, monospace; background: #f4f4f4; border: 1px solid #ccc; padding: 8px; overflow: auto; white-space: pre-wrap; margin: 6px 0; }
+  #out { height: 300px; }
+  #file { max-height: 460px; white-space: pre; }
+  .ln { color: #999; user-select: none; display: inline-block; width: 3em; text-align: right; margin-right: 1em; }
+  .kw { color: #00f; } .cm { color: #070; } .st { color: #a31515; }
+  input[type=text], input[type=number] { font: inherit; color: inherit; background: none; border: 1px solid #888; padding: 1px 4px; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { border: 1px solid #aaa; padding: 2px 8px; text-align: left; }
+  canvas { border: 1px solid #ccc; max-width: 100%; display: block; margin: 6px 0; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 300px; }
+  .muted { color: #666; font-size: 13px; }
+  #status { margin-left: 8px; font-size: 13px; color: #666; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #181818; color: #ddd; } h1 { border-color: #ddd; } a { color: #8ab4ff; }
+    button, input[type=text], input[type=number] { border-color: #666; } button:hover { background: #2a2a2a; }
+    pre { background: #202020; border-color: #444; } canvas { border-color: #444; } td, th { border-color: #555; }
+    .kw { color: #7aa7ff; } .cm { color: #6a9955; } .st { color: #ce9178; } .muted, #status { color: #999; }
+  }
+</style>
+</head>
+<body>
+<h1 id="title">Лабораторная работа</h1>
+<p><input type="text" id="q" placeholder="глобальный поиск по коду и теории" size="44"> <button id="qb">найти</button> <span class="muted" id="qn"></span></p>
+<ul id="hits"></ul>
+
+<h2>Как пользоваться</h2>
+<ol>
+  <li>Раздел «Запуск»: нажмите «запустить» у нужного режима. Вывод программы идёт в окно ниже, графики строятся сами.</li>
+  <li>Если программа пишет «Нажмите любую клавишу», нажмите «клавиша» под окном вывода.</li>
+  <li>«остановить» прерывает программу. «пересобрать» нужно после правки кода.</li>
+  <li>Поиск вверху ищет по всему коду и теории лабы, клик по результату открывает файл на нужной строке.</li>
+  <li>Раздел «Модели» позволяет проверить теорию руками: размер объекта и LOH, число подписок и утечка.</li>
+  <li>Подробно: <a href="#" id="t1">как запустить</a>, <a href="#" id="t2">как защищать</a>, <a href="#" id="t3">теория кратко</a>.</li>
+</ol>
+<h2>Запуск <span id="status"></span></h2>
+<ul id="modes"></ul>
+<p><button id="rebuild">пересобрать</button> <button id="copy">копировать вывод</button> <button id="save">сохранить вывод</button>
+   фильтр: <input type="text" id="flt" placeholder="строка"></p>
+<pre id="out"></pre>
+<p><input type="text" id="inp" placeholder="ввод для программы" size="28"> <button id="send">отправить</button> <button id="key">клавиша</button> <button id="stop">остановить</button></p>
+
+<h2>Графики по выводу программы</h2>
+<p class="muted">Строятся из строк вида «название: число KB / MB / мс», найденных в выводе.</p>
+<canvas id="c_kb" width="940" height="10"></canvas>
+<canvas id="c_mb" width="940" height="10"></canvas>
+<canvas id="c_ms" width="940" height="10"></canvas>
+<canvas id="c_gen" width="940" height="10"></canvas>
+
+<h2>История запусков</h2>
+<table><thead><tr><th>#</th><th>режим</th><th>время, с</th><th>код</th><th>строк</th></tr></thead><tbody id="hist"></tbody></table>
+
+<h2>Модели</h2>
+<div class="row">
+  <div>
+    <b>Объект: в какую область попадёт</b><br>
+    размер, байт: <input type="number" id="sz" value="90000" min="1" style="width:110px">
+    <input type="range" id="szr" min="1000" max="200000" value="90000" style="width:180px">
+    <p id="szres"></p>
+    <canvas id="c_sz" width="420" height="70"></canvas>
+  </div>
+  <div>
+    <b>Утечка по событию: сколько памяти держит</b><br>
+    подписок: <input type="number" id="subs" value="100" min="0" max="2000" style="width:80px">
+    <input type="range" id="subsr" min="0" max="1000" value="100" style="width:180px"><br>
+    <label><input type="checkbox" id="unsub"> отписались и вызвали GC</label>
+    <p id="subres"></p>
+    <canvas id="c_sub" width="420" height="70"></canvas>
+  </div>
+</div>
+
+<h2>Файлы</h2>
+<ul id="files"></ul>
+<p class="muted" id="fname"></p>
+<pre id="file"></pre>
+
+<script>
+var cur = null, es = null, t0 = 0, runN = 0, runName = '';
+var out = document.getElementById('out');
+var full = '';
+function $(id) { return document.getElementById(id); }
+function post(u, b) { return fetch(u, {method: 'POST', body: JSON.stringify(b || {})}).then(function (r) { return r.json(); }); }
+
+function renderOut() {
+  var f = $('flt').value.toLowerCase();
+  var lines = full.split(/\r?\n/);
+  if (f) lines = lines.filter(function (l) { return l.toLowerCase().indexOf(f) >= 0; });
+  out.textContent = lines.join('\n');
+  out.scrollTop = out.scrollHeight;
+}
+
+function run(arg, name) {
+  if (es) es.close();
+  full = ''; renderOut(); charts();
+  runN++; runName = name; t0 = Date.now();
+  $('status').textContent = 'идёт...';
+  post('/api/run', {arg: arg}).then(function (r) {
+    cur = r.id;
+    es = new EventSource('/api/stream/' + cur);
+    es.onmessage = function (e) { full += JSON.parse(e.data); renderOut(); };
+    es.addEventListener('end', function () {
+      es.close(); $('status').textContent = 'завершено'; charts();
+      var m = full.match(/код (-?\d+)\]/);
+      var tr = document.createElement('tr');
+      [runN, runName, ((Date.now() - t0) / 1000).toFixed(1), m ? m[1] : '?', full.split('\n').length].forEach(function (v) {
+        var td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      });
+      $('hist').insertBefore(tr, $('hist').firstChild);
+    });
+  });
+}
+
+function parse() {
+  var data = {KB: [], MB: [], ms: []}, gens = [];
+  full.split(/\r?\n/).forEach(function (l) {
+    var m = l.match(/^\s*(.{2,60}?):\s*\+?(\d+)\s*(KB|MB|мс|ms)\b/);
+    if (m) data[m[3] === 'мс' ? 'ms' : m[3]].push([m[1].trim(), +m[2]]);
+    var g = l.match(/Gen0:\s*(\d+),\s*Gen1:\s*(\d+),\s*Gen2:\s*(\d+)/);
+    if (g) gens.push([+g[1], +g[2], +g[3]]);
+  });
+  return {data: data, gens: gens};
+}
+
+function bars(id, title, rows, unit) {
+  var c = $(id), n = rows.length;
+  c.height = n ? 34 + n * 22 : 10;
+  if (!n) { c.style.display = 'none'; return; }
+  c.style.display = 'block';
+  var x = c.getContext('2d'), dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  var fg = dark ? '#ddd' : '#111', bar = dark ? '#7aa7ff' : '#335';
+  x.clearRect(0, 0, c.width, c.height); x.fillStyle = fg; x.font = '13px Georgia';
+  x.fillText(title, 8, 16);
+  var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1;
+  rows.forEach(function (r, i) {
+    var y = 28 + i * 22, w = Math.max(1, (c.width - 480) * r[1] / max);
+    x.fillStyle = fg; x.fillText(r[0].slice(0, 46), 8, y + 13);
+    x.fillStyle = bar; x.fillRect(330, y, w, 14);
+    x.fillStyle = fg; x.fillText(r[1] + ' ' + unit, 336 + w, y + 12);
+  });
+}
+
+function genChart(gens) {
+  var c = $('c_gen');
+  if (!gens.length) { c.style.display = 'none'; return; }
+  c.style.display = 'block'; c.height = 170;
+  var x = c.getContext('2d'), dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  var fg = dark ? '#ddd' : '#111', cols = dark ? ['#7aa7ff', '#e6b450', '#e06c75'] : ['#335', '#b80', '#a22'];
+  x.clearRect(0, 0, c.width, c.height); x.fillStyle = fg; x.font = '13px Georgia';
+  x.fillText('Число сборок мусора по поколениям на каждом этапе (Gen0, Gen1, Gen2)', 8, 16);
+  var max = Math.max.apply(null, [].concat.apply([], gens)) || 1, gw = (c.width - 60) / gens.length;
+  gens.forEach(function (g, i) {
+    for (var k = 0; k < 3; k++) {
+      var h = 110 * g[k] / max, bx = 40 + i * gw + k * 18;
+      x.fillStyle = cols[k]; x.fillRect(bx, 140 - h, 14, h);
+      x.fillStyle = fg; x.fillText(g[k], bx, 136 - h);
+    }
+    x.fillStyle = fg; x.fillText('этап ' + (i + 1), 40 + i * gw, 158);
+  });
+  [0, 1, 2].forEach(function (k) { x.fillStyle = cols[k]; x.fillRect(c.width - 150 + k * 46, 6, 10, 10); x.fillStyle = fg; x.fillText('G' + k, c.width - 136 + k * 46, 16); });
+}
+
+function charts() {
+  var p = parse();
+  bars('c_kb', 'Память, KB', p.data.KB, 'KB');
+  bars('c_mb', 'Память, MB', p.data.MB, 'MB');
+  bars('c_ms', 'Время, мс', p.data.ms, 'мс');
+  genChart(p.gens);
+}
+
+function sizeModel() {
+  var s = +$('sz').value, loh = s >= 85000;
+  $('szres').textContent = loh ? 'LOH (Gen2): объект от 85 000 байт, собирается редко' : 'Обычная куча, Gen0: объект меньше 85 000 байт';
+  var c = $('c_sz'), x = c.getContext('2d'), dark = matchMedia('(prefers-color-scheme: dark)').matches, fg = dark ? '#ddd' : '#111';
+  x.clearRect(0, 0, c.width, c.height); x.strokeStyle = fg; x.fillStyle = fg; x.font = '12px Georgia';
+  var pos = Math.min(1, s / 200000) * 400 + 10, lim = 85000 / 200000 * 400 + 10;
+  x.strokeRect(10, 26, 400, 14); x.beginPath(); x.moveTo(lim, 20); x.lineTo(lim, 46); x.stroke();
+  x.fillText('0', 10, 60); x.fillText('85 000', lim - 18, 14); x.fillText('200 000', 360, 60);
+  x.fillStyle = loh ? (dark ? '#e06c75' : '#a22') : (dark ? '#7aa7ff' : '#335'); x.fillRect(pos - 3, 22, 6, 22);
+}
+function subModel() {
+  var n = +$('subs').value, un = $('unsub').checked, kb = un ? 0 : n * 100;
+  $('subres').textContent = n + ' подписок x 100 KB = ' + (kb / 1024).toFixed(1) + ' MB удерживается' + (un ? ' (после отписки и GC: 0)' : '');
+  var c = $('c_sub'), x = c.getContext('2d'), dark = matchMedia('(prefers-color-scheme: dark)').matches, fg = dark ? '#ddd' : '#111';
+  x.clearRect(0, 0, c.width, c.height); x.strokeStyle = fg; x.strokeRect(10, 26, 400, 14);
+  x.fillStyle = dark ? '#e06c75' : '#a22'; x.fillRect(10, 26, Math.min(400, 400 * kb / 200000), 14);
+  x.fillStyle = fg; x.font = '12px Georgia'; x.fillText('шкала до 200 MB', 10, 60);
+}
+function link(a, b, fn) { $(a).oninput = function () { $(b).value = $(a).value; fn(); }; $(b).oninput = function () { $(a).value = $(b).value; fn(); }; }
+link('sz', 'szr', sizeModel); link('subs', 'subsr', subModel); $('unsub').onchange = subModel;
+
+function hl(t) {
+  return t.replace(/[&<>]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; })
+    .replace(/(\/\/.*$)/gm, '<span class="cm">$1</span>')
+    .replace(/\b(public|private|static|class|void|var|new|for|foreach|return|using|namespace|int|long|string|if|else|null|readonly|event)\b/g, '<span class="kw">$1</span>');
+}
+function show(name, line) {
+  fetch('/api/file?name=' + encodeURIComponent(name)).then(function (r) { return r.text(); }).then(function (t) {
+    $('fname').textContent = name;
+    var isCs = /\.cs$/.test(name), lines = t.split(/\r?\n/);
+    $('file').innerHTML = isCs ? lines.map(function (l, i) { return '<span class="ln">' + (i + 1) + '</span>' + hl(l); }).join('\n')
+                               : t.replace(/[&<>]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; });
+    if (line) $('file').scrollTop = Math.max(0, (line - 3) * 18.2);
+    $('fname').scrollIntoView();
+  });
+}
+
+fetch('/api/info').then(function (r) { return r.json(); }).then(function (d) {
+  document.title = 'Лабораторная работа ' + d.lab; $('title').textContent = 'Лабораторная работа ' + d.lab + '. Веб-представление';
+  d.modes.forEach(function (m) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.textContent = 'запустить'; b.onclick = function () { run(m[1], m[0]); };
+    li.appendChild(b); li.appendChild(document.createTextNode(' ' + m[0]));
+    $('modes').appendChild(li);
+  });
+  d.files.forEach(function (f) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#'; a.textContent = f; a.onclick = function (e) { e.preventDefault(); show(f); };
+    li.appendChild(a); $('files').appendChild(li);
+  });
+});
+function search() {
+  var q = $('q').value;
+  fetch('/api/search?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (h) {
+    $('qn').textContent = q.length < 2 ? 'минимум 2 символа' : 'найдено: ' + h.length;
+    $('hits').innerHTML = '';
+    h.forEach(function (x) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#'; a.textContent = x[0] + ':' + x[1]; a.onclick = function (e) { e.preventDefault(); show(x[0], x[1]); };
+      li.appendChild(a); li.appendChild(document.createTextNode('  ' + x[2])); $('hits').appendChild(li);
+    });
+  });
+}
+$('qb').onclick = search; $('q').onkeydown = function (e) { if (e.key === 'Enter') search(); };
+function send(t) { if (cur) post('/api/stdin', {id: cur, text: t}); }
+$('send').onclick = function () { send($('inp').value); $('inp').value = ''; };
+$('inp').onkeydown = function (e) { if (e.key === 'Enter') $('send').click(); };
+$('key').onclick = function () { send(''); };
+$('stop').onclick = function () { if (cur) post('/api/stop', {id: cur}); };
+$('flt').oninput = renderOut;
+$('copy').onclick = function () { navigator.clipboard.writeText(full); };
+$('save').onclick = function () {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([full], {type: 'text/plain'}));
+  a.download = 'lab_output.txt'; a.click();
+};
+$('rebuild').onclick = function () { $('status').textContent = 'сборка...'; post('/api/rebuild').then(function (r) { $('status').textContent = r.ok ? 'собрано' : 'ошибка сборки'; }); };
+$('t1').onclick = function (e) { e.preventDefault(); show('docs/01-ЗАПУСК.md'); };
+$('t2').onclick = function (e) { e.preventDefault(); show('docs/05-ЗАЩИТА.md'); };
+$('t3').onclick = function (e) { e.preventDefault(); show('docs/03-ТЕОРИЯ-КРАТКО.md'); };
+sizeModel(); subModel();
+</script>
+</body>
+</html>
