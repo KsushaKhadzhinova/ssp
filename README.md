@@ -14,7 +14,8 @@
 | [lab-8](lab8) | №8. Интеграция локальных LLM (Ollama) и интеллектуальных агентов | [docs](lab8/docs) |
 | [lab-9](lab9) | №9. Нейронная сеть на ML.NET: классификация заболеваний (вариант 3) | [docs](lab9/docs) |
 | [lab-10](lab10) | №10. Unity: интерактивное 2D-приложение + доп. задание (3 объекта) | [docs](lab10/docs) |
-| [lab-11](lab11) | №11. Web-сервисы и веб-сокеты (Jersey, Tomcat): перевод RU-EN (вариант 2) | [docs](lab11/docs) |
+| [lab-11](lab11) | №11. Нейросети: распознавание образов (цифры 8x8), ML.NET, наивный Байес, нейросеть с нуля (SGD, Adam) | [docs](lab11/docs) |
+| [web](labweb) | Доп.: web-сервисы и веб-сокеты (Jersey, Tomcat), вариант 2: перевод RU-EN | [docs](labweb/docs) |
 
 ## Что есть в папке `docs` каждой ветки
 
@@ -53,4 +54,5 @@ dotnet run -c Release
 - `lab6`, `lab8`, `lab9`: `dotnet run -c Release -- <режим>` в папке проекта (режимы - в `docs/01-ЗАПУСК.md`).
 - `lab7`: контракт `lab7/Lab7/contracts/EmployeeRegistry.sol` вставляется в Remix IDE; автотест `npx hardhat test`.
 - `lab10`: скрипты Unity в `lab10/Unity/Assets/Scripts`; проверка логики без Unity - `lab10/Sim`.
-- `lab11`: Java (Jersey + Tomcat 9), сборка и запуск `lab11/tools/build-and-run.ps1`.
+- `lab11`: `dotnet run -c Release -- ml|bayes|nn` в `lab11/Lab11` (датасет optdigits в `Data/`).
+- `labweb`: Java (Jersey + Tomcat 9), сборка и запуск `labweb/tools/build-and-run.ps1`.
