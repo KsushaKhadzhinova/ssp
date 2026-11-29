@@ -8,7 +8,7 @@ sub = lambda s: s.replace("${workspaceFolder}", ws)
 tasks = {t["label"]: t for t in json.load(open(os.path.join(root, ".vscode/tasks.json"), encoding="utf-8"))["tasks"]}
 cfgs = json.load(open(os.path.join(root, ".vscode/launch.json"), encoding="utf-8"))["configurations"]
 built = set()
-for c in [x for x in cfgs if "вручную" not in x["name"] and "Enter" not in x["name"]]:
+for c in [x for x in cfgs if "вручную" not in x["name"] and "Enter" not in x["name"] and not (len(sys.argv) > 2 and not any(k in x["name"] for k in sys.argv[2:]))]:
     t = tasks[c["preLaunchTask"]]
     if t["label"] not in built:
         r = subprocess.run([t["command"]] + [sub(a) for a in t["args"]], capture_output=True, text=True, encoding="utf-8", errors="replace")
