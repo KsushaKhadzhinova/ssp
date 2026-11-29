@@ -1,0 +1,25 @@
+Ollama API Client Demo
+======================
+
+Fetching list of available models...
+Found 2 model(s):
+ - codellama:7b
+ - llama3.2:1b
+
+Generating response using model: codellama:7b
+Prompt: Explain what is a neural network in one sentence
+
+--- Non-streaming response ---
+
+A neural network is a complex system of interconnected nodes or neurons that process and transmit information through a series of computational steps, allowing it to learn, adapt, and make predictions or decisions based on new inputs.
+
+--- Streaming response ---
+Prompt: Write a haiku about programming
+
+
+Code flows like a river,
+Logic and syntax, a symphony,
+Hardware and software,
+United in harmony.
+
+Demo completed successfully!
