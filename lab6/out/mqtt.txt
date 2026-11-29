@@ -1,0 +1,13 @@
+🌡️ MQTT Client Test (v3.x)
+============================
+✅ DLL найдена: E:\ssp\lab6\Lab6\bin\Release\net10.0\MQTTnet.dll
+✅ Подключено к MQTT брокеру: broker.hivemq.com
+🔗 Соединение установлено
+📬 Подписались на test/topic/ebdaa4
+📤 Сообщение отправлено
+📩 Получено: Hello from MQTTnet 3.x! #1 11:28:33
+📩 Получено: Hello from MQTTnet 3.x! #2 11:28:33
+📤 Сообщение отправлено
+📩 Получено: Hello from MQTTnet 3.x! #3 11:28:34
+📤 Сообщение отправлено
+🔌 Отключено
