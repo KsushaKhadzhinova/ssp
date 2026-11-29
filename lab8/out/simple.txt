@@ -1,0 +1,22 @@
+📦 Using model: codellama:7b
+
+🔢 Factorial Calculator
+======================
+
+Enter a number to calculate factorial: 5
+
+🧮 Calculating 5! ...
+
+🤖 Result:
+
+
+The factorial of 5 can be calculated as follows:
+
+1. Start with the number 5! = 5 x 4 x 3 x 2 x 1 = 120.
+2. Multiply the numbers 5, 4, 3, 2, and 1 together to get the final result.
+
+The final result is 120.
+
+If the number is large, it can be represented in scientific notation as 5! = 5 x 10^1 = 500. This means that the factorial of 5 is equal to 500, but with a large number of zeros after the decimal point.
+
+✅ Done!

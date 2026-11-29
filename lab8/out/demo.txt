@@ -1,0 +1,221 @@
+╔══════════════════════════════════════════════════════════╗
+║              Ollama Intelligent Agent Demo               ║
+╚══════════════════════════════════════════════════════════╝
+
+🔍 Checking for available models...
+✅ Found 2 model(s): codellama:7b, llama3.2:1b
+
+📦 Using model: codellama:7b
+
+📝 DEMO 1: Code Assistant Agent
+
+👤 User: Write a C# method to calculate the Fibonacci sequence using recursion
+
+🤖 Assistant: 
+
+
+```
+/*
+ * Calculate the Fibonacci sequence using recursion
+ * Author: Your Name
+ * Date: Today's Date
+ */
+
+static int Fibonacci(int n)
+{
+    // Base case: If n is 0 or 1, return n
+    if (n <= 1)
+        return n;
+
+    // Recursive case: Calculate the Fibonacci sequence for n-1 and n-2
+    return Fibonacci(n-1) + Fibonacci(n-2);
+}
+
+// Test the method
+Console.WriteLine(Fibonacci(5)); // Output: 5
+Console.WriteLine(Fibonacci(10)); // Output: 55
+```
+
+The Fibonacci sequence is a series of numbers in which each number is the sum of the two preceding numbers, starting from 0 and 1. The method uses recursion to calculate the nth Fibonacci number by calling itself with the input n-1 and n-2 until it reaches the base case, where it returns the result.
+
+The method starts by checking if the input n is less than or equal to 1, in which case it returns n. This is the base case, and it means that the method has reached the end of the recursion and can return the result.
+
+If n is greater than 1, the method calls itself with the input n-1 and n-2, which means that it will continue to call itself until it reaches the base case. The method will then return the sum of the two previous results, which is the nth Fibonacci number.
+
+The method is tested by calling it with two inputs, 5 and 10, and the output is printed to the console. The output for 5 is 5, which is the 5th Fibonacci number, and the output for 10 is 55, which is the 10th Fibonacci number.
+
+Overall, this method uses recursion to calculate the Fibonacci sequence, which is a simple and efficient way to solve this problem. The method is well-documented with comments that explain the reasoning and the base case.
+
+(сообщений в контексте: 3)
+────────────────────────────────────────────────────────────────────────────────
+
+👤 User: How do I read a CSV file in C# using LINQ?
+
+🤖 Assistant: 
+
+
+To read a CSV file in C# using LINQ, you can use the `File` class to read the file and the `String` class to parse the contents of the file. Here's an example of how you can do this:
+```
+using System;
+using System.IO;
+using System.Linq;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        string filePath = @"C:\path\to\file.csv";
+        string[] lines = File.ReadAllLines(filePath);
+
+        // Use LINQ to parse the contents of the file
+        var rows = lines.Select(line => line.Split(','));
+
+        // Display the parsed data
+        foreach (var row in rows)
+        {
+            Console.WriteLine($"Row: {string.Join(", ", row)}");
+        }
+    }
+}
+```
+In this example, we first specify the path to the CSV file using the `filePath` variable. We then use the `File.ReadAllLines` method to read the contents of the file into an array of strings, where each string represents a line in the file.
+
+Next, we use the `Select` method to parse the contents of the file. We specify a lambda expression that takes each line of the file and splits it into an array of strings using the `Split` method. The `Split` method takes a delimiter (in this case, a comma) and returns an array of strings, where each string is a field in the CSV file.
+
+Finally, we use a `foreach` loop to iterate over the parsed data and display it to the console. We use the `string.Join` method to join the array of strings into a single string, separated by commas.
+
+Note that this code assumes that the CSV file has a header row, which contains the names of the columns. If the CSV file does not have a header row, you can remove the `Select` method and use the `File.ReadAllLines` method to read the file directly into an array of strings. You can then use a `for` loop to iterate over the array and parse the data using the `Split` method.
+
+(сообщений в контексте: 5)
+────────────────────────────────────────────────────────────────────────────────
+
+👤 User: Create a simple REST API endpoint in ASP.NET Core that returns a list of users
+
+🤖 Assistant: 
+
+
+To create a simple REST API endpoint in ASP.NET Core that returns a list of users, you can follow these steps:
+
+1. Install the necessary packages:
+```
+dotnet add package Microsoft.AspNetCore.Mvc
+dotnet add package Microsoft.AspNetCore.WebApi.Core
+```
+2. Create a new ASP.NET Core project:
+```
+dotnet new webapi
+```
+3. Add a new controller class:
+```
+dotnet add controller
+```
+4. In the controller class, create a method that returns a list of users:
+```
+using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
+
+namespace MyApp.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UsersController : ControllerBase
+    {
+        private readonly List<User> _users;
+
+        public UsersController()
+        {
+            _users = new List<User>
+            {
+                new User { Id = 1, Name = "User 1" },
+                new User { Id = 2, Name = "User 2" },
+                new User { Id = 3, Name = "User 3" },
+            };
+        }
+
+        [HttpGet]
+        public IEnumerable<User> GetUsers()
+        {
+            return _users;
+        }
+    }
+}
+```
+5. Add the necessary using statements:
+```
+using Microsoft.AspNetCore.Mvc;
+using MyApp.Models;
+```
+6. In the `Startup.cs` file, add the following line to the `ConfigureServices` method:
+```
+services.AddControllers();
+```
+7. In the `Configure` method, add the following line to the end:
+```
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers();
+});
+```
+8. Run the application:
+```
+dotnet run
+```
+9. Test the API endpoint by sending a GET request to `http://localhost:5000/api/users` using a tool like Postman or cURL.
+
+Note: This is just a simple example, and you may want to add additional functionality to your API, such as handling errors or using authentication.
+
+(сообщений в контексте: 7)
+────────────────────────────────────────────────────────────────────────────────
+
+🔍 DEMO 2: Code Review Agent
+
+📄 Code to Review:
+```csharp
+public class Calculator
+{
+    public int Add(string numbers)
+    {
+        if (string.IsNullOrEmpty(numbers)) return 0;
+        var parts = numbers.Split(',');
+        var sum = 0;
+        for (int i = 0; i < parts.Length; i++) { sum += int.Parse(parts[i]); }
+        return sum;
+    }
+    public int Divide(int a, int b) { return a / b; }
+}
+```
+
+🔎 Review Results:
+
+
+Оценка качества кода: 8/10
+
+Потенциальные ошибки или проблемы:
+
+* Этот класс не имеет конструктора, что может привести к ошибкам при инициализации объекта.
+* Метод `Add` может вызвать исключение `FormatException`, если строка `numbers` не содержит чисел.
+* Метод `Divide` может вызвать исключение `DivideByZeroException`, если параметр `b` равен 0.
+* Метод `Add` не учитывает возможность ввода отрицательных чисел.
+* Метод `Divide` не учитывает возможность ввода отрицательных чисел.
+
+Предложения по производительности:
+
+* Метод `Add` может быть оптимизирован, используя более эффективный алгоритм для суммирования целых чисел.
+* Метод `Divide` может быть оптимизирован, используя более эффективный алгоритм для деления целых чисел.
+
+Проблемы безопасности:
+
+* Метод `Add` может быть уязвим для атак типа "циклический сдвиг", если используется небезопасный метод `Split` для разделения строки на части.
+* Метод `Divide` может быть уязвим для атак типа "циклический сдвиг", если используется небезопасный метод `int.Parse` для преобразования строки в целое число.
+
+Улучшения по лучшим практикам:
+
+* Метод `Add` может быть оптимизирован, используя более эффективный алгоритм для суммирования целых чисел.
+* Метод `Divide` может быть оптимизирован, используя более эффективный алгоритм для деления целых чисел.
+* Класс `Calculator` может быть переименован в `MathOperations`, чтобы лучше отразить его функциональность.
+* Класс `Calculator` может быть обернут в интерфейс, чтобы обеспечить возможность расширения его функциональности.
+* Методы класса `Calculator` могут быть объединены в один метод, чтобы упростить использование класса.
+
+В целом, этот код имеет некоторые проблемы с качеством и безопасностью, но он также имеет возможность для улучшения и расширения своей функциональности. Важно помнить, что любой код требует постоянного мониторинга и улучшения для обеспечения его безопасности и качества.
+
+Demo Completed Successfully!
