@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Собрать и развернуть (без запуска)",
+      "type": "shell",
+      "command": "powershell -NoProfile -File tools/build-and-run.ps1 -TomcatHome C:/apache-tomcat-9.0.111 -JdkHome \"$env:JAVA_HOME\" -NoStart"
+    },
+    {
+      "label": "Проверка веб-сокета (Node)",
+      "type": "shell",
+      "command": "node tools/ws-test.js"
+    }
+  ]
+}

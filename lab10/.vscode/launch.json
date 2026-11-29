@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sim: преследователь (задание 2)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-sim",
+      "program": "${workspaceFolder}/Sim/bin/Debug/net10.0/Sim.dll",
+      "args": [
+        "chaser"
+      ],
+      "cwd": "${workspaceFolder}/Sim",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Sim: три объекта (доп.)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-sim",
+      "program": "${workspaceFolder}/Sim/bin/Debug/net10.0/Sim.dll",
+      "args": [
+        "trio",
+        "${workspaceFolder}/out"
+      ],
+      "cwd": "${workspaceFolder}/Sim",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Check: компиляция скриптов Unity",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-check",
+      "program": "${workspaceFolder}/Check/bin/Debug/net10.0/Check.dll",
+      "cwd": "${workspaceFolder}/Check",
+      "console": "integratedTerminal"
+    }
+  ]
+}

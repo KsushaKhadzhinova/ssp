@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ml: цифры ML.NET",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab11/bin/Debug/net10.0/Lab11.dll",
+      "args": [
+        "ml"
+      ],
+      "cwd": "${workspaceFolder}/Lab11/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "bayes: наивный Байес",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab11/bin/Debug/net10.0/Lab11.dll",
+      "args": [
+        "bayes"
+      ],
+      "cwd": "${workspaceFolder}/Lab11/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "nn: нейросеть SGD/Adam",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab11/bin/Debug/net10.0/Lab11.dll",
+      "args": [
+        "nn",
+        "."
+      ],
+      "cwd": "${workspaceFolder}/Lab11/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

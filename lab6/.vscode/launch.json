@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "task1: строка в файл",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "task1"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "mqtt: клиент",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "mqtt",
+        "auto"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "sim: датчик (авто)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "sim",
+        "auto"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "sim: датчик (вручную)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "sim"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "extra: доп. задание (авто)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "extra",
+        "auto"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "extra: доп. задание (Enter)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab6/bin/Debug/net10.0/Lab6.dll",
+      "args": [
+        "extra"
+      ],
+      "cwd": "${workspaceFolder}/Lab6/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}
