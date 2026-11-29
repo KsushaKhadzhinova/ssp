@@ -9,6 +9,12 @@
 | [lab-3](../../tree/lab-3) | №3. Рефлексия в C#: механизм System.Type и позднее связывание | [docs](../../tree/lab-3/docs) |
 | [lab-4](../../tree/lab-4) | №4. Поиск утечек памяти и профилирование производительности | [docs](../../tree/lab-4/docs) |
 | [lab-5](../../tree/lab-5) | №5. Многопоточное и параллельное программирование (часть 1: Producer-Consumer, Mutex, deadlock; часть 2: TPL, PLINQ) | [docs](../../tree/lab-5/docs) |
+| [lab-6](lab6) | №6. IoT-симулятор датчика с передачей данных через MQTT (вариант 2 + доп. задание) | [docs](lab6/docs) |
+| [lab-7](lab7) | №7. Смарт-контракты на Solidity: справочник сотрудников (вариант 2) | [docs](lab7/docs) |
+| [lab-8](lab8) | №8. Интеграция локальных LLM (Ollama) и интеллектуальных агентов | [docs](lab8/docs) |
+| [lab-9](lab9) | №9. Нейронная сеть на ML.NET: классификация заболеваний (вариант 3) | [docs](lab9/docs) |
+| [lab-10](lab10) | №10. Unity: интерактивное 2D-приложение + доп. задание (3 объекта) | [docs](lab10/docs) |
+| [lab-11](lab11) | №11. Web-сервисы и веб-сокеты (Jersey, Tomcat): перевод RU-EN (вариант 2) | [docs](lab11/docs) |
 
 ## Что есть в папке `docs` каждой ветки
 
@@ -40,3 +46,11 @@ dotnet run -c Release
 - `Lab2`: `dotnet run -c Release -- task7` (задание 7), `-- snapshots` (этапы для снимков памяти).
 - `Lab4`: `dotnet run -c Release -- buggy` (задание 4), `-- calltree` (профилирование).
 - `Lab5`: `dotnet run -c Release -- pc` (Producer-Consumer), `-- deadlock`, `-- mutex`, `-- p2t1` … `-- p2t5`, `-- variant`; полный список режимов в `docs/01-ЗАПУСК.md` ветки lab-5.
+
+## Лабораторные работы 6-11
+Лежат в папках `lab6` ... `lab11` (каждая: код, `docs` - запуск/теория/разбор кода/защита, `report` - отчёт .docx и .pdf, `out` - результаты прогонов). Отчёты собираются скриптами из папки [tools](tools) (python-docx + Word).
+
+- `lab6`, `lab8`, `lab9`: `dotnet run -c Release -- <режим>` в папке проекта (режимы - в `docs/01-ЗАПУСК.md`).
+- `lab7`: контракт `lab7/Lab7/contracts/EmployeeRegistry.sol` вставляется в Remix IDE; автотест `npx hardhat test`.
+- `lab10`: скрипты Unity в `lab10/Unity/Assets/Scripts`; проверка логики без Unity - `lab10/Sim`.
+- `lab11`: Java (Jersey + Tomcat 9), сборка и запуск `lab11/tools/build-and-run.ps1`.
