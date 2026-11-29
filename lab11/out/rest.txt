@@ -1,0 +1,3 @@
+GET привет мир => {"text": "привет мир", "direction": "ru-en", "translation": "hello world"}
+GET hello cat blah => {"text": "hello cat blah", "direction": "en-ru", "translation": "привет кот blah"}
+GET кот и собака => {"text": "кот и собака", "direction": "ru-en", "translation": "cat и dog"}

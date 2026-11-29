@@ -1,0 +1,11 @@
+WebSocket connection opened
+> привет
+< * Guest0 has joined.
+< Guest0: привет -> hello
+> book
+< Guest0: book -> книга
+> time
+< Current time: 12:00:46
+> студент университет
+< Guest0: студент университет -> student university
+WebSocket closed
