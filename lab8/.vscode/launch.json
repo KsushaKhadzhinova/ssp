@@ -1,0 +1,58 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "simple 5: факториал",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab8/bin/Debug/net10.0/Lab8.dll",
+      "args": [
+        "simple",
+        "5"
+      ],
+      "cwd": "${workspaceFolder}/Lab8/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "client: REST клиент",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab8/bin/Debug/net10.0/Lab8.dll",
+      "args": [
+        "client"
+      ],
+      "cwd": "${workspaceFolder}/Lab8/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "demo: агенты",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab8/bin/Debug/net10.0/Lab8.dll",
+      "args": [
+        "demo"
+      ],
+      "cwd": "${workspaceFolder}/Lab8/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "main: задания A-D",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab8/bin/Debug/net10.0/Lab8.dll",
+      "args": [
+        "main"
+      ],
+      "cwd": "${workspaceFolder}/Lab8/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

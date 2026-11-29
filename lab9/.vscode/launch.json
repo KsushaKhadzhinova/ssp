@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "variant: вариант 3 (болезни)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab9/bin/Debug/net10.0/Lab9.dll",
+      "args": [
+        "variant"
+      ],
+      "cwd": "${workspaceFolder}/Lab9/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "sentiment: пример",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab9/bin/Debug/net10.0/Lab9.dll",
+      "args": [
+        "sentiment"
+      ],
+      "cwd": "${workspaceFolder}/Lab9/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "sample: образец data.csv",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Lab9/bin/Debug/net10.0/Lab9.dll",
+      "args": [
+        "sample"
+      ],
+      "cwd": "${workspaceFolder}/Lab9/bin/Debug/net10.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

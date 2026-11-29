@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm install",
+      "type": "shell",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/Lab7"
+      }
+    },
+    {
+      "label": "hardhat test",
+      "type": "shell",
+      "command": "npx hardhat test",
+      "options": {
+        "cwd": "${workspaceFolder}/Lab7"
+      },
+      "dependsOn": "npm install",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    }
+  ]
+}
