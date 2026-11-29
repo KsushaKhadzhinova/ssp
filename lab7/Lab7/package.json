@@ -1,0 +1,14 @@
+{
+  "name": "lab7-employee-registry",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.22.0"
+  }
+}
