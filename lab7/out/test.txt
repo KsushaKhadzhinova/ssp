@@ -1,0 +1,17 @@
+
+
+  EmployeeRegistry (вариант 2)
+    [Deploy] companyName = My Company | admin = 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+    [getEmployee(1)] Иванов,Иван,1990,Инженер,5,1000,true
+    ✔ registerEmployee + getEmployee
+    ✔ только admin регистрирует (require/onlyAdmin)
+    [getAllEmployees] ids = 1,2 | lastNames = Иванов,Петрова | salaries = 1200,1500
+    ✔ updateEmployee / deleteEmployee / getAllEmployees
+    [raiseSalary(2,10)] salary = 1650 | average = 1425
+    ✔ своя функция: raiseSalary / getAverageSalary / getAge
+    ✔ админ-функции и getEmployeeByAddress
+    ✔ ExtendedEmployeeRegistry (наследование)
+
+
+  6 passing (2s)
+
