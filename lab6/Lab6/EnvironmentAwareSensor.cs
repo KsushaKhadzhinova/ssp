@@ -3,10 +3,10 @@ namespace IoTDeviceSimulator;
 // Симулятор датчика из Задания 3 методички + новый параметр среды: освещение (пункт 3 списка ЗАДАНИЕ)
 public class EnvironmentAwareSensor
 {
-    private readonly Random _random = new();
-    private double _temperature = 22.0;
-    private double _humidity = 60.0;
-    private DateTime _lastUpdate = DateTime.UtcNow;
+    private readonly Random _random = new();   // генератор шума
+    private double _temperature = 22.0;   // текущая температура (состояние сохраняется между чтениями)
+    private double _humidity = 60.0;   // текущая влажность
+    private DateTime _lastUpdate = DateTime.UtcNow;   // время прошлого чтения
 
     // Внешние факторы
     private bool _isDoorOpen = false;
@@ -18,14 +18,14 @@ public class EnvironmentAwareSensor
     // Для автоматического режима: подменяет "шаг времени" (минуты за одно чтение)
     public double? FixedDeltaMinutes { get; set; }
 
-    public SensorData ReadData()
+    public SensorData ReadData()   // одно измерение
     {
-        var now = DateTime.UtcNow;
-        double deltaMinutes = FixedDeltaMinutes ?? (now - _lastUpdate).TotalMinutes;
-        _lastUpdate = now;
+        var now = DateTime.UtcNow;   // текущее время
+        double deltaMinutes = FixedDeltaMinutes ?? (now - _lastUpdate).TotalMinutes;   // сколько минут прошло (или подменное значение)
+        _lastUpdate = now;   // запомнить время
         if (deltaMinutes > 5) deltaMinutes = 0.1;   // ограничиваем дельту при паузах
 
-        double tempChange = 0.0, humidityChange = 0.0;
+        double tempChange = 0.0, humidityChange = 0.0;   // накопители изменений за этот шаг
 
         // 1. Открытая дверь: тянем к уличной температуре
         if (_isDoorOpen)
@@ -61,12 +61,12 @@ public class EnvironmentAwareSensor
         humidityChange += (_random.NextDouble() * 2 - 1) * 0.2 * deltaMinutes;
 
         // 5-6. Применяем и ограничиваем
-        _temperature += tempChange;
-        _humidity += humidityChange;
-        _temperature = Math.Clamp(_temperature, -10, 45);
-        _humidity = Math.Clamp(_humidity, 15, 95);
+        _temperature += tempChange;   // применить изменение температуры
+        _humidity += humidityChange;   // применить изменение влажности
+        _temperature = Math.Clamp(_temperature, -10, 45);   // не выходить за -10..45
+        _humidity = Math.Clamp(_humidity, 15, 95);   // не выходить за 15..95
 
-        return new SensorData
+        return new SensorData   // результат измерения
         {
             Temperature = Math.Round(_temperature, 2),
             Humidity = Math.Round(_humidity, 1),

@@ -13,7 +13,7 @@ namespace IoTDeviceSimulator;
 // Обёртка над MQTTnet 3.x: подключение, подписка и публикация (код из Заданий 2 и 3 методички)
 public class MqttHelper
 {
-    public IMqttClient? Client;
+    public IMqttClient? Client;   // сам MQTT-клиент (? - может быть null)
     private IMqttClientOptions? _options;       // сохраняем параметры для переподключения
     public event Action<string>? Received;      // вызывается при получении сообщения от брокера
 
@@ -21,14 +21,14 @@ public class MqttHelper
     {
         try
         {
-            var factory = new MqttFactory();
-            Client = factory.CreateMqttClient();
+            var factory = new MqttFactory();   // фабрика создаёт клиентов
+            Client = factory.CreateMqttClient();   // новый клиент
             var options = new MqttClientOptionsBuilder()
-                .WithTcpServer(broker, port)
-                .WithClientId(clientId)
-                .WithCleanSession()
+                .WithTcpServer(broker, port)   // адрес и порт брокера
+                .WithClientId(clientId)   // уникальное имя клиента на брокере
+                .WithCleanSession()   // не хранить сессию после отключения
                 .WithKeepAlivePeriod(TimeSpan.FromSeconds(60))   // Keep Alive: как часто клиент "пингует" брокер
-                .Build();
+                .Build();   // собрать объект настроек/сообщения
 
             _options = options;
             Client.ConnectedHandler = new MqttClientConnectedHandlerDelegate(e =>
@@ -38,8 +38,8 @@ public class MqttHelper
             Client.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(e =>
                 Received?.Invoke(Encoding.UTF8.GetString(e.ApplicationMessage.Payload)));
 
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            await Client.ConnectAsync(options, cts.Token);
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));   // ждать подключения не дольше 10 секунд
+            await Client.ConnectAsync(options, cts.Token);   // подключение
             return true;
         }
         catch (Exception ex)
@@ -61,12 +61,12 @@ public class MqttHelper
     {
         if (Client == null || !Client.IsConnected) return false;
         var message = new MqttApplicationMessageBuilder()
-            .WithTopic(topic)
-            .WithPayload(Encoding.UTF8.GetBytes(payload))
-            .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
-            .WithRetainFlag(false)
-            .Build();
-        var result = await Client.PublishAsync(message);
+            .WithTopic(topic)   // в какой топик
+            .WithPayload(Encoding.UTF8.GetBytes(payload))   // содержимое сообщения в байтах UTF-8
+            .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)   // QoS 1: минимум один раз
+            .WithRetainFlag(false)   // брокер не сохраняет последнее сообщение
+            .Build();   // собрать объект настроек/сообщения
+        var result = await Client.PublishAsync(message);   // отправка
         return result.ReasonCode == MqttClientPublishReasonCode.Success;
     }
 
